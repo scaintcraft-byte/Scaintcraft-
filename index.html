@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hatta Express - Local Marketplace & Delivery</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .cart-sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 selection:bg-amber-500 selection:text-zinc-950 relative min-h-screen">
+
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">HattaExpress</span>
+                <span class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full font-medium">Local Store</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+                <a href="#products" class="hover:text-amber-400 transition-colors">Products</a>
+                <a href="#categories" class="hover:text-amber-400 transition-colors">Categories</a>
+                <a href="#calculator" class="hover:text-amber-400 transition-colors">Vendor Zone</a>
+            </nav>
+            <button onclick="toggleCart()" class="relative bg-zinc-900 border border-zinc-800 text-zinc-100 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-zinc-800 transition-colors flex items-center gap-2">
+                🛒 Cart <span id="cart-count-nav" class="bg-amber-500 text-zinc-950 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="relative min-h-[50vh] flex items-center justify-center overflow-hidden border-b border-zinc-900">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.08),transparent_50%)]"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 py-12">
+            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight mb-6">
+                Hatta Ki Top Dukaanein,<br>Ab Aapke <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Ghar Baite</span>
+            </h1>
+            <p class="text-zinc-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10">
+                Pizza, Fast Food, Premium Perfumes aur Cosmetics ki sabse tez home delivery pure Hatta shehar mein.
+            </p>
+        </div>
+    </section>
+
+    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-500 mb-2">Marketplace</p>
+            <h2 class="text-3xl font-bold tracking-tight">Trending Products</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="aspect-square bg-zinc-950 rounded-xl mb-4 flex items-center justify-center text-5xl shadow-inner border border-zinc-800/50">🍕</div>
+                    <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-1 rounded-md font-medium">Fast Food</span>
+                    <h3 class="font-bold text-lg mt-2 text-zinc-100">Loaded Cheese Veggie Pizza</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Fresh thin crust loaded with mozzarella, capsicum, corn, and paneer.</p>
+                </div>
+                <div class="mt-6">
+                    <p class="text-2xl font-bold text-amber-400 mb-3">₹249</p>
+                    <button onclick="addToCart('Loaded Cheese Veggie Pizza', 249)" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl transition-all text-sm shadow-lg shadow-amber-500/5 active:scale-95">
+                        ➕ Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="aspect-square bg-zinc-950 rounded-xl mb-4 flex items-center justify-center text-5xl shadow-inner border border-zinc-800/50">🍔</div>
+                    <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-1 rounded-md font-medium">Fast Food</span>
+                    <h3 class="font-bold text-lg mt-2 text-zinc-100">Crispy Aloo Tikki Burger</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Crunchy aloo patty with creamy mayo, liquid cheese, and fresh onions.</p>
+                </div>
+                <div class="mt-6">
+                    <p class="text-2xl font-bold text-amber-400 mb-3">₹99</p>
+                    <button onclick="addToCart('Crispy Aloo Tikki Burger', 99)" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl transition-all text-sm shadow-lg shadow-amber-500/5 active:scale-95">
+                        ➕ Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="aspect-square bg-zinc-950 rounded-xl mb-4 flex items-center justify-center text-5xl shadow-inner border border-zinc-800/50">🪵</div>
+                    <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-1 rounded-md font-medium">Luxury Perfumes</span>
+                    <h3 class="font-bold text-lg mt-2 text-zinc-100">Premium Oud Exotic Perfume</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Long-lasting rich cinematic fragrance perfect for special occasions.</p>
+                </div>
+                <div class="mt-6">
+                    <p class="text-2xl font-bold text-amber-400 mb-3">₹1299</p>
+                    <button onclick="addToCart('Premium Oud Exotic Perfume', 1299)" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl transition-all text-sm shadow-lg shadow-amber-500/5 active:scale-95">
+                        ➕ Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div onclick="toggleCart()" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 font-bold p-4 rounded-full shadow-2xl cursor-pointer flex items-center gap-2 hover:scale-105 transition-transform active:scale-95">
+        <span class="text-xl">🛒</span>
+        <span id="floating-cart-count" class="bg-zinc-950 text-amber-400 text-xs px-2 py-1 rounded-full">0</span>
+    </div>
+
+    <div id="cart-sidebar" class="cart-sidebar fixed top-0 right-0 h-full w-full sm:w-[450px] bg-zinc-900 border-l border-zinc-800 z-50 translate-x-full shadow-2xl flex flex-col justify-between overflow-y-auto">
+        <div class="p-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950">
+            <h3 class="text-lg font-bold flex items-center gap-2">🛒 Aapka Jhola (Cart)</h3>
+            <button onclick="toggleCart()" class="text-zinc-400 hover:text-zinc-100 font-bold text-xl px-2">✕</button>
+        </div>
+
+        <div id="cart-items" class="p-4 space-y-4 flex-grow overflow-y-auto">
+            <p class="text-zinc-500 text-center py-8">Aapka cart khali hai. Saaman add karein!</p>
+        </div>
+
+        <div class="p-4 border-t border-zinc-800 bg-zinc-950 space-y-4">
+            <div class="flex items-center justify-between font-bold text-lg">
+                <span>Total Amount:</span>
+                <span class="text-amber-400">₹<span id="cart-total">0</span></span>
+            </div>
+
+            <div class="space-y-2 pt-2">
+                <input type="text" id="cust-name" placeholder="Apna Naam Likhein" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                <input type="tel" id="cust-phone" placeholder="Mobile Number" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                <textarea id="cust-address" placeholder="Poora Pata (Delivery Address)" rows="2" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-amber-500"></textarea>
+            </div>
+
+            <button onclick="placeOrder()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-3.5 rounded-xl transition-all text-sm tracking-wide shadow-lg active:scale-95">
+                🛍️ Place Order (Confirm Karein)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+            updateCartUI();
+            
+            // Auto open cart drawer to give real Amazon feel
+            const sidebar = document.getElementById('cart-sidebar');
+            if(sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+            }
+        }
+
+        function updateQuantity(name, amt) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += amt;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalDisplay = document.getElementById('cart-total');
+            const countNav = document.getElementById('cart-count-nav');
+            const countFloat = document.getElementById('floating-cart-count');
+
+            let total = 0;
+            let totalItemsCount = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `<p class="text-zinc-500 text-center py-8">Aapka cart khali hai. Saaman add karein!</p>`;
+            } else {
+                cartItemsContainer.innerHTML = '';
+                cart.forEach(item => {
+                    total += item.price * item.quantity;
+                    totalItemsCount += item.quantity;
+
+                    cartItemsContainer.innerHTML += `
+                        <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-sm text-zinc-100">${item.name}</h4>
+                                <p class="text-xs text-amber-400 mt-0.5">₹${item.price} × ${item.quantity}</p>
+                            </div>
+                            <div class="flex items-center gap-2 border border-zinc-800 rounded-lg p-1 bg-zinc-900">
+                                <button onclick="updateQuantity('${item.name}', -1)" class="px-2 py-0.5 text-zinc-400 hover:text-zinc-100 font-bold">-</button>
+                                <span class="text-xs font-bold px-1">${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.name}', 1)" class="px-2 py-0.5 text-zinc-400 hover:text-zinc-100 font-bold">+</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            totalDisplay.textContent = total;
+            countNav.textContent = totalItemsCount;
+            countFloat.textContent = totalItemsCount;
+        }
+
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Pehle cart mein koi saaman jodhein!');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name || !phone || !address) {
+                alert('Kripya apna Naam, Number aur Poora Pata bharein!');
+                return;
+            }
+
+            // Generate beautifully formatted clean bill text for WhatsApp Dispatch
+            let billText = `*--- NAYA ORDER (HattaExpress) ---*\\n\\n`;
+            billText += `👤 *Customer:* ${name}\\n`;
+            billText += `📞 *Phone:* ${phone}\\n`;
+            billText += `📍 *Address:* ${address}\\n\\n`;
+            billText += `📦 *Items Ordered:*\\n`;
+
+            let grandTotal = 0;
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                billText += `- ${item.name} (Qty: ${item.quantity}) = ₹${subtotal}\\n`;
+                grandTotal += subtotal;
+            });
+
+            billText += `\\n💰 *Grand Total:* ₹${grandTotal}\\n`;
+            billText += `-----------------------------------`;
+
+            // WhatsApp Direct Dispatch Route Hooked to Your Registered Live Business Asset Line
+            const encodedText = encodeURIComponent(billText);
+            const whatsappUrl = `https://wa.me/919201544028?text=${encodedText}`;
+
+            // Reset cart UI and state post dispatch verification redirect trigger sequence
+            cart = [];
+            updateCartUI();
+            document.getElementById('cust-name').value = '';
+            document.getElementById('cust-phone').value = '';
+            document.getElementById('cust-address').value = '';
+            toggleCart();
+
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
